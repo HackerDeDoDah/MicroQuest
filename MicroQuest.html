@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroQuest — MicroPython Academy</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#20233c;--muted:#656982;--purple:#6447df;--line:#e3e3ed;--bg:#f6f6fb;--white:#fff;--dark:#20213b;--green:#25856b}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #aa99ff;outline-offset:3px}.shell{min-height:100vh;display:flex}.sidebar{width:238px;flex-shrink:0;background:#20213b;color:#f6f4ff;padding:30px 20px 24px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin:0 0 55px}.brandmark{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#a995ff;color:#242045;font-size:33px;font-weight:800;box-shadow:0 0 22px #8266ff44}.brand strong{font-size:22px;letter-spacing:-1px}.brand small,.profile small{display:block;font-size:10px;letter-spacing:1.5px;color:#b0aecb;margin-top:2px;font-weight:650}.nav-label{font-size:10px;letter-spacing:1.7px;color:#a5a4bf;font-weight:700;margin:0 12px 13px}nav{display:grid;gap:7px}nav button{border:0;background:transparent;color:#c8c6de;text-align:left;padding:13px 12px;border-radius:10px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:12px}nav button span{font-size:20px;width:23px;text-align:center}nav button.active{background:#423777;color:#fff;box-shadow:inset 3px 0 #b29cff}nav button:hover{background:#35334f}.profile{margin-top:auto;padding-top:22px;border-top:1px solid #42415c;display:flex;gap:11px;align-items:center}.avatar{width:40px;height:40px;border-radius:12px;background:#4c407f;display:grid;place-items:center;font-size:23px;color:#ffe09a}.profile small{letter-spacing:0;font-size:12px;font-weight:500}.xp-track{height:6px;background:#45425e;border-radius:9px;margin-top:16px;overflow:hidden}#xpbar{height:100%;background:#a48dff;border-radius:9px}.xp-label{font-size:11px;color:#b8b5d1;margin-top:7px}main{min-width:0;flex:1}.top{height:66px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 38px;gap:12px}.crumb{color:var(--muted);font-size:13px}.crumb span{padding:0 9px;color:#aaaabd}.crumb b{color:var(--ink)}.online{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650;color:#276b59;background:#e7f5ef;border:1px solid #cae8dc;padding:7px 11px;border-radius:20px;white-space:nowrap}.online i{width:8px;height:8px;background:#31a17c;border-radius:50%}.content{max-width:1300px;margin:auto;padding:34px 38px 52px}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:750;color:var(--purple);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.4vw,48px);letter-spacing:-2px;line-height:1.12}h2{font-size:25px;letter-spacing:-.8px}h3{font-size:18px;letter-spacing:-.45px}.intro{margin-bottom:24px}.intro p,.sub{color:var(--muted);line-height:1.55;margin-top:7px}.hero{position:relative;overflow:hidden;border-radius:23px;background:linear-gradient(115deg,#29224d 0%,#40317a 56%,#5f49ab 100%);color:white;min-height:280px;display:flex;align-items:center;box-shadow:0 12px 24px #39276b20}.hero-copy{position:relative;z-index:2;padding:30px 0 30px 32px;width:58%}.hero .eyebrow{color:#c2b5ff;display:inline-block;border:1px solid #8371c1;background:#ffffff12;padding:6px 10px;border-radius:20px;font-size:10px;letter-spacing:1.3px}.hero h2{font-size:clamp(27px,3vw,41px);line-height:1.13;letter-spacing:-1.7px;margin:15px 0 9px}.hero p{font-size:15px;color:#ddd8f8;line-height:1.5;max-width:390px}.primary,.secondary{border:0;border-radius:11px;padding:12px 18px;font-weight:700;display:inline-flex;align-items:center;gap:9px;justify-content:center}.primary{background:var(--purple);color:white;box-shadow:0 3px 0 #4831aa}.hero .primary{background:#c5b5ff;color:#292046;box-shadow:0 3px 0 #9b86ef;margin-top:20px}.primary:hover{filter:brightness(1.07)}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.art{position:absolute;right:0;top:0;width:44%;height:100%;display:grid;place-items:center}.art svg{width:100%;height:100%;max-height:320px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 15px;gap:12px}.link{border:0;background:none;color:var(--purple);font-weight:700;padding:8px 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:0 3px 8px #22223c08}.card .icon{height:44px;width:44px;border-radius:13px;display:grid;place-items:center;font-size:24px;font-weight:700;background:#eee9ff;color:#6447df}.card p{color:var(--muted);font-size:14px;line-height:1.45}.meta{font-size:11px;color:var(--muted);font-weight:650;letter-spacing:.5px}.card .link{margin-top:auto;text-align:left}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat{border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center}.stat .symbol{font-size:24px;color:var(--purple)}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted);font-size:12px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#eee9ff;color:#5136bc;font-size:11px;font-weight:700}.done{background:#e1f4ea;color:#217455}.pathlist{display:grid;gap:12px}.pathrow{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.pathrow .num{border-radius:12px;width:42px;height:42px;background:#eee9ff;color:var(--purple);display:grid;place-items:center;font-weight:800;flex-shrink:0}.pathrow .desc{flex:1}.pathrow p{font-size:13px;color:var(--muted);margin-top:3px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px}.panel p,.panel li{font-size:15px;line-height:1.6;color:var(--muted)}.panel h3{margin:17px 0 8px}.panel pre{white-space:pre-wrap;background:#f0edff;color:#342675;padding:12px;border-radius:9px;font-size:13px}.editor{background:#22223a;border-radius:15px;overflow:hidden;color:#eeeaff}.editor-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #42415a;font-size:13px}.editor textarea{width:100%;min-height:240px;resize:vertical;border:0;outline:none;background:#22223a;color:#e4dcff;padding:17px;font:14px/1.65 Consolas,monospace;tab-size:4;display:block}.editor-actions{display:flex;gap:9px;padding:12px 15px;border-top:1px solid #42415a}.console{margin-top:14px;background:#17182a;color:#c9f5dd;border-radius:13px;padding:16px;min-height:80px;white-space:pre-wrap;font:13px/1.55 Consolas,monospace;overflow-wrap:anywhere}.board{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;margin-top:12px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}.led{width:22px;height:22px;border-radius:50%;background:#62647a;box-shadow:inset 0 2px 3px #0004}.led.on{background:#6cec9c;box-shadow:0 0 15px #40dd83}.notice{padding:12px;border-radius:10px;background:#e2f5eb;color:#216b50;margin-top:12px;font-size:14px}.badge{align-items:center;text-align:center;min-height:170px}.badge .icon{width:55px;height:55px;font-size:30px}.locked{filter:grayscale(1);opacity:.65}.back{margin-bottom:16px}.error{color:#ffb4b4}.muted{color:var(--muted)}@media(max-width:1000px){.sidebar{width:190px;padding:24px 14px}.content{padding:26px 24px}.top{padding:0 24px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}}@media(max-width:700px){.shell{display:block}.sidebar{position:static;width:100%;height:auto;min-height:0;padding:12px 15px}.brand{margin:0 0 12px}.brandmark{width:35px;height:35px;font-size:25px}.brand strong{font-size:19px}.nav-label,.profile,.xp-track,.xp-label{display:none}nav{display:flex;gap:4px;overflow:auto}nav button{font-size:12px;padding:9px;white-space:nowrap;gap:4px}nav button span{font-size:15px;width:auto}.top{height:48px;padding:0 15px}.online{font-size:10px}.content{padding:20px 15px}.hero-copy{width:65%;padding:20px 0 20px 18px}.art{width:39%;opacity:.85}.hero{min-height:230px}.hero h2{font-size:27px}.hero p{font-size:13px}.cards,.stats{grid-template-columns:1fr}.stat{padding:10px}.pathrow{flex-wrap:wrap}}
+.tip-panel{margin-top:20px;border:1px solid #dcd4fa;background:#f0edff;border-radius:16px;padding:16px 18px}
+.tip-heading{display:flex;align-items:center;gap:13px}
+.tip-icon{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:#ded5ff;color:#5539c4;font-size:23px}
+.tip-copy{flex:1;min-width:0}.tip-copy p{color:#45415d;font-size:15px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.tip-form{margin-top:14px;display:grid;gap:8px}.tip-form[hidden]{display:none}
+.tip-form label{font-size:13px;font-weight:700}.tip-form textarea{width:100%;resize:vertical;border:1px solid #c9c1e6;border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.tip-actions{display:flex;flex-wrap:wrap;gap:9px}
+@media(max-width:540px){.tip-heading{flex-wrap:wrap}.tip-heading .secondary{margin-left:53px}}
+.advanced-banner{margin-top:20px;padding:18px;border:1px solid #d9d1f5;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.advanced-banner p,.hardware-guide p,.hardware-guide li{color:var(--muted);font-size:14px;line-height:1.55}
+.advanced-banner h3{margin:4px 0}
+.hardware-guide{margin:14px 0;color:var(--ink)}
+summary{cursor:pointer;color:var(--purple);font-weight:700}
+button:disabled{cursor:default;opacity:.55}
+.editor-actions{flex-wrap:wrap}
+@media(max-width:600px){.advanced-banner{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">▦</div><div><strong>MicroQuest</strong><small>PYTHON ACADEMY</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button data-page="home"><span>◈</span> Dashboard</button>
+    <button data-page="path"><span>▤</span> Learning path</button>
+    <button data-page="advanced"><span>◆</span> Higher learning</button>
+    <button data-page="lab"><span>⌘</span> Code lab</button>
+    <button data-page="rewards"><span>♜</span> Rewards</button>
+  </nav>
+  <div class="profile"><div class="avatar">⚡</div><div><strong>Explorer</strong><small id="level">Level 1 · Novice</small></div></div>
+  <div class="xp-track"><div id="xpbar"></div></div><div class="xp-label" id="xplabel">0 / 200 XP</div>
+</aside>
+<main>
+  <header class="top"><div class="crumb">MicroPython Academy <span>/</span> <b id="crumb">Dashboard</b></div><div class="online"><i></i> Simulator ready</div></header>
+  <div id="content" class="content"></div>
+</main>
+</div>
+<script>
+// Teaching interpreter. This deliberately implements a small Python subset.
+function runPractice(source, options={}) {
+  const events=[], reads=[], output=[];
+  let ms=0, steps=0, size=0;
+  const period=1<<30, wrap=n=>((n%period)+period)%period;
+  class SimStop extends Error {}
+  class PyError extends Error {constructor(kind,msg){super(msg);this.kind=kind}}
+  const fail=(kind,msg)=>{throw new PyError(kind,msg)};
+  function tick(){if(++steps>100000)fail("RuntimeError","Execution limit reached. Check your loops.")}
+  class Pin {
+    constructor(n,mode=0,pull=null,value=0){this.n=n;this.v=Number(!!value);this.record()}
+    record(){if(events.length<300)events.push({pin:this.n,value:this.v,ms})}
+    value(v){if(v===undefined)return this.v;this.v=Number(!!v);this.record()}
+    on(){this.value(1)} off(){this.value(0)}
+  }
+  Pin.IN=0;Pin.OUT=1;Pin.PULL_UP=2;
+  const samples=options.samples||[
+    {temperature:21.5,humidity:48},{temperature:22,humidity:51},
+    {temperature:22.5,humidity:53},{temperature:22.2,humidity:52}
+  ];
+  class DHT22 {
+    constructor(pin){if(!(pin instanceof Pin))fail("TypeError","DHT22 needs a Pin");this.pin=pin;this.last=null;this.sample=null}
+    measure(){
+      if(reads.length>=(options.maxReads||4))throw new SimStop();
+      if(this.last!==null&&ms-this.last<2000)fail("OSError","Wait at least 2 seconds between DHT22 readings");
+      this.last=ms;
+      let sample=samples[reads.length%samples.length];
+      reads.push({pin:this.pin.n,ms,ok:!sample.error});
+      if(sample.error)fail("OSError","Simulated sensor failure");
+      this.sample=sample;
+    }
+    temperature(){if(!this.sample)fail("OSError","Call measure() first");return this.sample.temperature}
+    humidity(){if(!this.sample)fail("OSError","Call measure() first");return this.sample.humidity}
+  }
+  const sleep_ms=n=>{ms+=Math.max(0,Math.floor(n));if(ms>120000)fail("RuntimeError","Simulation time limit reached")};
+  const time={sleep_ms,sleep:n=>sleep_ms(n*1000),ticks_ms:()=>wrap(ms),
+    ticks_diff:(a,b)=>wrap(a-b+period/2)-period/2,ticks_add:(a,b)=>wrap(a+b)};
+  const modules={machine:{Pin},time,dht:{DHT22},math:{sqrt:Math.sqrt,floor:Math.floor,ceil:Math.ceil,pi:Math.PI}};
+  const show=v=>v===true?"True":v===false?"False":v===null?"None":Array.isArray(v)?"["+v.map(show).join(", ")+"]":typeof v==="object"?"{"+Object.entries(v).map(([k,x])=>"'"+k+"': "+show(x)).join(", ")+"}":String(v);
+  const root={Pin,print:(...a)=>{let s=a.map(show).join(" ")+"\n";if(size<12000){output.push(s.slice(0,12000-size));size+=s.length}},
+    range:(a,b,s=1)=>{if(b===undefined){b=a;a=0}if(!s)fail("ValueError","range step cannot be zero");let r=[];for(let i=a;s>0?i<b:i>b;i+=s){tick();r.push(i)}return r},
+    int:n=>Math.trunc(Number(n)),float:Number,str:show,len:x=>x.length===undefined?Object.keys(x).length:x.length,
+    abs:Math.abs,min:(...a)=>Math.min(...(Array.isArray(a[0])?a[0]:a)),
+    max:(...a)=>Math.max(...(Array.isArray(a[0])?a[0]:a)),sum:a=>a.reduce((x,y)=>x+y,0),
+    round:(n,d=0)=>Number(n.toFixed(d)),list:a=>Array.from(a||[]),
+    OSError:m=>new PyError("OSError",m||""),ValueError:m=>new PyError("ValueError",m||""),
+    Exception:m=>new PyError("Exception",m||"")};
+  function uncomment(s){let q="",esc=false;for(let i=0;i<s.length;i++){let c=s[i];if(esc){esc=false;continue}if(c==="\\"){esc=true;continue}if(q){if(c===q)q="";continue}if(c==="'"||c==='"')q=c;else if(c==="#")return s.slice(0,i)}return s}
+  function expr(s,env){
+    const tokens=[];let re=/\s*(f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|\d+(?:\.\d+)?|[A-Za-z_]\w*|==|!=|<=|>=|\/\/|\*\*|[+\-*/%<>().,\[\]{}:])/gy,m,pos=0;
+    while(pos<s.length){re.lastIndex=pos;m=re.exec(s);if(!m){if(!s.slice(pos).trim())break;fail("SyntaxError","Unsupported expression near "+s.slice(pos))}tokens.push(m[1]);pos=re.lastIndex}
+    let i=0;const peek=()=>tokens[i],take=()=>tokens[i++],expect=t=>{if(take()!==t)fail("SyntaxError","Expected "+t)};
+    const prec={or:1,and:2,"==":3,"!=":3,"<":3,">":3,"<=":3,">=":3,in:3,"+":4,"-":4,"*":5,"/":5,"//":5,"%":5,"**":6};
+    function lookup(n){if(n in env)return env[n];fail("NameError",n+" is not defined")}
+    function parse(min=0){
+      let t=take(),v;
+      if(t===undefined)fail("SyntaxError","Expected a value");
+      if(t==="("){v=parse();expect(")")}
+      else if(t==="["){v=[];if(peek()!=="]"){do{v.push(parse());if(peek()!==",")break;take()}while(peek()!=="]")}expect("]")}
+      else if(t==="{"){v=Object.create(null);if(peek()!=="}"){do{let k=parse();expect(":");v[k]=parse();if(peek()!==",")break;take()}while(peek()!=="}")}expect("}")}
+      else if(t==="-"||t==="+"||t==="not"){let a=parse(t==="not"?3:6);v=t==="-"?-a:t==="+"?+a:!a}
+      else if(/^\d/.test(t))v=Number(t);
+      else if(t[0]==="'"||t[0]==='"'||/^f['"]/.test(t)){
+        let f=t[0]==="f";v=t.slice(f?2:1,-1).replace(/\\n/g,"\n").replace(/\\(['"\\])/g,"$1");
+        if(f)v=v.replace(/\{([^{}]+)\}/g,(_,part)=>{let [e,fmt]=part.split(":");let x=expr(e,env);let fixed=fmt&&fmt.match(/^\.(\d)f$/);if(fmt&&!fixed)fail("ValueError","Use a format such as .1f");return fixed?Number(x).toFixed(Number(fixed[1])):show(x)});
+      }
+      else if(t==="True")v=true;else if(t==="False")v=false;else if(t==="None")v=null;else v=lookup(t);
+      while(true){
+        if(peek()==="."){
+          take();let k=take();if(!k||k.startsWith("_"))fail("AttributeError","Invalid attribute");
+          if(v instanceof Pin&&["value","on","off"].includes(k))v=v[k].bind(v);
+          else if(v===Pin&&["IN","OUT","PULL_UP"].includes(k))v=v[k];
+          else if(v instanceof DHT22&&["measure","temperature","humidity"].includes(k))v=v[k].bind(v);
+          else if(Array.isArray(v)&&["append","pop"].includes(k)){let a=v;v=k==="append"?x=>{a.push(x);return null}:i=>i===undefined?a.pop():a.splice(i,1)[0]}
+          else if(typeof v==="string"&&["upper","lower","strip"].includes(k)){let a=v;v=()=>k==="upper"?a.toUpperCase():k==="lower"?a.toLowerCase():a.trim()}
+          else if(v&&Object.getPrototypeOf(v)===null&&k==="get"){let a=v;v=(key,def=null)=>key in a?a[key]:def}
+          else if(Object.values(modules).includes(v)&&Object.hasOwn(v,k))v=v[k];
+          else fail("AttributeError","Unsupported attribute "+k);
+          continue;
+        }
+        if(peek()==="("){take();let args=[];if(peek()!==")"){do{args.push(parse());if(peek()!==",")break;take()}while(peek()!==")")}expect(")");
+          if(typeof v!=="function")fail("TypeError","Value is not callable");v=v===Pin?new Pin(...args):v===DHT22?new DHT22(...args):v(...args);continue}
+        if(peek()==="["){take();let k=parse();expect("]");if(Array.isArray(v)||typeof v==="string"){if(k<0)k+=v.length}if(v==null||!(k in Object(v)))fail("KeyError",show(k));v=v[k];continue}
+        let op=peek(),p=Object.hasOwn(prec,op)?prec[op]:0;if(!p||p<min)break;take();let b=parse(p+(op==="**"?0:1));
+        switch(op){
+          case "+":v=Array.isArray(v)&&Array.isArray(b)?v.concat(b):v+b;break;
+          case "-":v=v-b;break;case "*":v=v*b;break;
+          case "/":case "//":case "%":if(b===0)fail("ZeroDivisionError","division by zero");v=op==="/"?v/b:op==="//"?Math.floor(v/b):((v%b)+b)%b;break;
+          case "**":v=v**b;break;case "==":v=v===b;break;case "!=":v=v!==b;break;
+          case "<":v=v<b;break;case ">":v=v>b;break;case "<=":v=v<=b;break;case ">=":v=v>=b;break;
+          case "and":v=v&&b;break;case "or":v=v||b;break;
+          case "in":v=Array.isArray(b)||typeof b==="string"?b.includes(v):v in b;break;
+        }
+      }return v;
+    }
+    let v=parse();if(i!==tokens.length)fail("SyntaxError","Unexpected token "+peek());return v;
+  }
+  try{
+    const lines=[];let pending="",indent=0,depth=0;
+    for(let raw of source.split(/\r?\n/)){
+      let s=uncomment(raw);if(!s.trim())continue;
+      if(!pending)indent=s.length-s.trimStart().length;
+      pending+=(pending?" ":"")+s.trim();
+      let quote="",escaped=false;
+      for(let c of s){if(escaped){escaped=false;continue}if(c==="\\"){escaped=true;continue}
+        if(quote){if(c===quote)quote="";continue}if(c==="'"||c==='"')quote=c;
+        else if("([{".includes(c))depth++;else if(")]}".includes(c))depth--}
+      if(depth<0)fail("SyntaxError","Unmatched bracket");
+      if(depth===0){lines.push({indent,s:pending});pending=""}
+    }
+    if(pending)fail("SyntaxError","Unclosed bracket");
+    let at=0;
+    function block(indent){
+      let list=[];
+      function body(){if(at>=lines.length||lines[at].indent<=indent)fail("IndentationError","Expected an indented block");return block(lines[at].indent)}
+      while(at<lines.length&&lines[at].indent===indent){
+        let s=lines[at++].s,n={s};
+        if(s.endsWith(":")){
+          n.body=body();
+          if(s.startsWith("if ")){
+            n.branches=[];
+            while(at<lines.length&&lines[at].indent===indent&&lines[at].s.startsWith("elif ")){
+              let cond=lines[at++].s.slice(5,-1);n.branches.push([cond,body()]);
+            }
+            if(at<lines.length&&lines[at].indent===indent&&lines[at].s==="else:"){at++;n.other=body()}
+          }
+          if(s==="try:"){
+            n.handlers=[];
+            while(at<lines.length&&lines[at].indent===indent&&/^except(?: |:)/.test(lines[at].s)){
+              let h=lines[at++].s;n.handlers.push([h.slice(6,-1).trim(),body()]);
+            }
+            if(at<lines.length&&lines[at].indent===indent&&lines[at].s==="finally:"){at++;n.final=body()}
+            if(!n.handlers.length&&!n.final)fail("SyntaxError","try needs except or finally");
+          }
+        }list.push(n);
+      }return list;
+    }
+    const program=lines.length?block(lines[0].indent):[];
+    if(at!==lines.length)fail("IndentationError","Check indentation");
+    function exec(nodes,env){
+      for(let n of nodes){tick();let s=n.s,m;
+        if((m=s.match(/^from (\w+) import (.+)$/))){
+          let mod=modules[m[1]];if(!mod)fail("ImportError","Unsupported module "+m[1]);
+          for(let part of m[2].split(",")){let [k,alias]=part.trim().split(/\s+as\s+/);if(!Object.hasOwn(mod,k))fail("ImportError","Unknown import "+k);env[alias||k]=mod[k]}
+        }
+        else if((m=s.match(/^import (\w+)(?: as (\w+))?$/))){if(!modules[m[1]])fail("ImportError","Unsupported module");env[m[2]||m[1]]=modules[m[1]]}
+        else if((m=s.match(/^for (\w+) in (.+):$/))){
+          for(let v of expr(m[2],env)){tick();env[m[1]]=v;let r=exec(n.body,env);if(r){if(r.flow==="break")break;if(r.flow==="continue")continue;return r}}
+        }
+        else if((m=s.match(/^if (.+):$/))){
+          let chosen=null;if(expr(m[1],env))chosen=n.body;
+          else for(let [c,b] of n.branches||[]){if(expr(c,env)){chosen=b;break}}
+          let r=exec(chosen||n.other||[],env);if(r)return r;
+        }
+        else if((m=s.match(/^while (.+):$/))){
+          while(expr(m[1],env)){tick();let r=exec(n.body,env);if(r){if(r.flow==="break")break;if(r.flow==="continue")continue;return r}}
+        }
+        else if((m=s.match(/^def (\w+)\(([^)]*)\):$/))){
+          let params=m[2].split(",").map(x=>x.trim()).filter(Boolean).map(x=>x.split("="));
+          let defaults=params.map(p=>p[1]===undefined?undefined:expr(p[1],env));
+          env[m[1]]=(...args)=>{let local=Object.create(env);params.forEach((p,i)=>{if(i>=args.length&&defaults[i]===undefined)fail("TypeError","Missing argument "+p[0]);local[p[0]]=i<args.length?args[i]:defaults[i]});let r=exec(n.body,local);return r?r.value:null};
+        }
+        else if(s==="try:"){
+          let result=null;
+          try{result=exec(n.body,env)}
+          catch(e){
+            if(e instanceof SimStop)throw e;
+            let handled=false;
+            for(let [spec,body] of n.handlers){let [kind,alias]=spec.split(/\s+as\s+/);
+              if(!kind||kind==="Exception"||(e.kind||"RuntimeError")===kind){if(alias)env[alias]=String(e.message);result=exec(body,env);handled=true;break}}
+            if(!handled)throw e;
+          }finally{if(n.final){let r=exec(n.final,env);if(r)result=r}}
+          if(result)return result;
+        }
+        else if((m=s.match(/^return(?: (.+))?$/)))return {flow:"return",value:m[1]?expr(m[1],env):null};
+        else if(s==="break"||s==="continue")return {flow:s};
+        else if((m=s.match(/^raise (.+)$/))){let e=expr(m[1],env);throw e instanceof Error?e:new PyError("RuntimeError",show(e))}
+        else if((m=s.match(/^assert (.+)$/))){if(!expr(m[1],env))fail("AssertionError","Assertion failed")}
+        else if((m=s.match(/^(\w+)\[(.+)\]\s*=(?!=)\s*(.+)$/))){let a=env[m[1]];if(a==null)fail("NameError",m[1]);a[expr(m[2],env)]=expr(m[3],env)}
+        else if((m=s.match(/^(\w+)\s*(\+=|-=|\*=|\/=|=(?!=))\s*(.+)$/))){
+          let v=expr(m[3],env);if(m[2]==="=")env[m[1]]=v;
+          else{if(!(m[1] in env))fail("NameError",m[1]);let a=env[m[1]];env[m[1]]=m[2]==="+="?a+v:m[2]==="-="?a-v:m[2]==="*="?a*v:a/v}
+        }
+        else if(s!=="pass")expr(s,env);
+      }
+    }
+    exec(program,root);
+    return {output:output.join(""),error:"",events,reads,stopped:false,ms};
+  }catch(e){
+    if(e instanceof SimStop)return {output:output.join(""),error:"",events,reads,stopped:true,ms};
+    return {output:output.join(""),error:(e.kind?e.kind+": ":"")+e.message,events,reads,stopped:false,ms};
+  }
+}
+
+</script>
+<script>
+// The advanced course and its optional deployment reference.
+const weatherFirmware = 'from machine import Pin\nfrom time import sleep_ms\nimport dht\n\nSENSOR_PIN = 15\nINTERVAL_MS = 5000\n\n\ndef read_sample(sensor):\n    sensor.measure()\n    return {"temperature": sensor.temperature(),\n            "humidity": sensor.humidity()}\n\n\ndef valid_sample(sample):\n    t = sample["temperature"]\n    h = sample["humidity"]\n    return t >= -40 and t <= 80 and h >= 0 and h <= 100\n\n\ndef report(sample):\n    print(f"Temperature: {sample[\'temperature\']:.1f} C | Humidity: {sample[\'humidity\']:.1f} %")\n\n\nsensor = dht.DHT22(Pin(SENSOR_PIN))\nwhile True:\n    try:\n        sample = read_sample(sensor)\n        if valid_sample(sample):\n            report(sample)\n        else:\n            print("Invalid sensor reading")\n    except OSError as exc:\n        print("Sensor error:", exc)\n    sleep_ms(INTERVAL_MS)\n';
+const outputCheck=(expected,pattern)=> (r,code)=>!r.error&&r.output.trim()===expected&&(!pattern||pattern.test(code));
+const functionCheck=(name,cases)=> (r,code)=>{
+  if(r.error||!new RegExp("\\bdef\\s+"+name+"\\s*\\(").test(code))return false;
+  return cases.every(([test,expected,options])=>{
+    let result=runPractice(code+"\n"+test,options||{});
+    return !result.error&&result.output.trim()===expected;
+  });
+};
+const advancedLesson=(title,chapter,desc,teach,example,task,check)=>({
+  title,chapter,desc,teach,example,task,check,tag:"Advanced",icon:"◆"
+});
+const advancedLessons=[
+  advancedLesson("Convert temperature units",0,"Turn sensor values into useful units.",
+    "A formula can transform a reading. Fahrenheit equals Celsius multiplied by 9, divided by 5, then plus 32.",
+    "millivolts = 1200\nvolts = millivolts / 1000\nprint(volts)",
+    "Calculate Fahrenheit for 30 C using the formula and print the result.",
+    outputCheck("86",/\//)),
+  advancedLesson("Index a reading list",0,"Find individual values in a sample history.",
+    "Lists hold ordered values. Index 0 is the first item, and index 1 is the second.",
+    'colors = ["red", "green"]\nprint(colors[0])',
+    "Create [18, 21, 24] and print its second item.",
+    outputCheck("21",/\[/)),
+  advancedLesson("Accumulate a total",0,"Process a whole series of readings.",
+    "An accumulator starts at zero and grows inside a loop. Add each value to the running total.",
+    "total = 0\nfor n in [2, 4]:\n    total += n\nprint(total)",
+    "Use a for loop to total [19, 21, 23]. Print the total.",
+    outputCheck("63",/\bfor\b/)),
+  advancedLesson("Model a weather record",0,"Group related values in a dictionary.",
+    "A dictionary maps keys to values. Access a value with its key in square brackets.",
+    'device = {"name": "Pico"}\nprint(device["name"])',
+    'Create a dictionary with temperature 22 and humidity 51. Print its "humidity" value.',
+    outputCheck("51",/\{/)),
+  advancedLesson("Update a record",0,"Change a reading in place.",
+    "Assign to a dictionary key to update its value. The other keys remain unchanged.",
+    'state = {"count": 1}\nstate["count"] = 2\nprint(state["count"])',
+    'Create {"temperature": 20, "humidity": 45}. Update temperature to 23 and print both values, temperature first.',
+    outputCheck("23 45",/\]\s*=/)),
+  advancedLesson("Filter sensor readings",0,"Keep only values that pass a rule.",
+    "Build a new list with append() when a condition is true. This is useful for rejecting invalid samples.",
+    "items = []\nfor n in [1, 2, 3]:\n    if n > 1:\n        items.append(n)\nprint(items)",
+    "Filter [-5, 20, 25, 120] to keep values from 0 through 80. Print the resulting list.",
+    outputCheck("[20, 25]",/\.append\(/)),
+
+  advancedLesson("Functions with parameters",1,"Make a conversion reusable.",
+    "A function takes inputs and returns a result. Test it with several values to check its behavior.",
+    "def to_volts(mv):\n    return mv / 1000",
+    "Define c_to_f(c), returning c * 9 / 5 + 32. Only define the function. The checker will call it.",
+    functionCheck("c_to_f",[["print(c_to_f(0))\nprint(c_to_f(100))","32\n212"],["print(c_to_f(-40))","-40"]])),
+  advancedLesson("Default settings",1,"Supply optional function parameters.",
+    "A default parameter is used when the caller leaves it out. An explicit argument overrides the default.",
+    "def scale(n, factor=2):\n    return n * factor",
+    "Define alert(temp, limit=30) returning True when temp is above limit, otherwise False. Define only.",
+    functionCheck("alert",[["print(alert(31))\nprint(alert(30))\nprint(alert(25, 24))","True\nFalse\nTrue"]])),
+  advancedLesson("Return a structured result",1,"Return a complete sample record.",
+    "Functions can return dictionaries, so related measurements travel together under named keys.",
+    'def identify(name):\n    return {"name": name}',
+    'Define make_sample(t, h) returning a dictionary with keys "temperature" and "humidity". Define only.',
+    functionCheck("make_sample",[['s = make_sample(23, 52)\nprint(s["temperature"], s["humidity"])',"23 52"],['s = make_sample(-2, 80)\nprint(s["temperature"], s["humidity"])',"-2 80"]])),
+  advancedLesson("Handle a failed operation",1,"Recover from exceptions gracefully.",
+    "A try block can fail. An except block handles a matching error and lets the program continue.",
+    "try:\n    value = 10 / 0\nexcept ZeroDivisionError:\n    value = 0\nprint(value)",
+    "Define safe_div(a, b). Return a / b, or 0 if ZeroDivisionError occurs. Define only.",
+    functionCheck("safe_div",[["print(safe_div(8, 2))\nprint(safe_div(8, 0))","4\n0"]])),
+  advancedLesson("Stop a search early",1,"Use break to exit a loop.",
+    "A break exits the nearest loop. You can return immediately when you find the value you need.",
+    "for n in [3, 5, 7]:\n    if n > 4:\n        print(n)\n        break",
+    "Define first_valid(values). Search with a loop and break at the first value from 0 to 100. Return that value, or -1 if none. Define only.",
+    functionCheck("first_valid",[["print(first_valid([-2, 40, 60]))\nprint(first_valid([120, -1]))","40\n-1"]])),
+  advancedLesson("Validate multiple conditions",1,"Write a reusable validation rule.",
+    "Combine comparisons with and when every condition must hold. Check inclusive bounds with separate comparisons.",
+    "def valid_level(n):\n    return n >= 0 and n <= 100",
+    "Define valid_reading(t, h). Return True for temperature from -40 to 80 and humidity from 0 to 100, inclusive. Define only.",
+    functionCheck("valid_reading",[["print(valid_reading(22, 50))\nprint(valid_reading(-40, 100))\nprint(valid_reading(81, 50))\nprint(valid_reading(20, -1))","True\nTrue\nFalse\nFalse"]])),
+
+  advancedLesson("Drive a status pin",2,"Connect a decision to a GPIO output.",
+    "A GPIO output can represent a status condition. Use Pin.OUT and value(1) or value(0). Pin numbers refer to GPIO numbers.",
+    "from machine import Pin\nstatus = Pin(16, Pin.OUT)\nstatus.value(0)",
+    "Set temperature to 32. Use an if statement to set GPIO 16 HIGH above 30, otherwise LOW.",
+    (r,c)=>!r.error&&/\bif\b/.test(c)&&r.events.some(e=>e.pin===16&&e.value===1)&&r.events.filter(e=>e.pin===16).pop().value===1),
+  advancedLesson("Read a DHT22 sensor",2,"Acquire a real sensor measurement.",
+    "The MicroPython dht module reads a DHT22 through a Pin. Call measure() before temperature() and humidity(). The simulator supplies virtual readings.",
+    "from machine import Pin\nfrom dht import DHT22\nsensor = DHT22(Pin(15))\nsensor.measure()",
+    "Create a DHT22 on GPIO 15, measure once, and print temperature followed by humidity.",
+    (r,c)=>!r.error&&r.reads.length===1&&r.reads[0].pin===15&&r.output.trim()==="21.5 48"),
+  advancedLesson("Respect sensor timing",2,"Space measurements at safe intervals.",
+    "A DHT22 needs at least two seconds between readings. Use sleep_ms() to pause. Simulation time advances without waiting.",
+    "from time import sleep_ms\nfor i in range(3):\n    print(i)\n    sleep_ms(2500)",
+    "Read a DHT22 on GPIO 15 three times in a loop. Print each temperature and wait at least 2000 ms between reads.",
+    (r,c)=>!r.error&&r.reads.length===3&&r.reads.every((e,i)=>e.pin===15&&e.ok&&(!i||e.ms-r.reads[i-1].ms>=2000))&&r.output.trim().split("\n").length===3&&/\bfor\b/.test(c)),
+  advancedLesson("Measure elapsed time",2,"Use wrap-safe MicroPython timing.",
+    "ticks_ms() returns a wrapping counter. Use ticks_diff(new, old) to measure elapsed milliseconds safely across wraparound.",
+    "from time import ticks_ms, ticks_diff, sleep_ms\nstart = ticks_ms()\nsleep_ms(100)\nprint(ticks_diff(ticks_ms(), start))",
+    "Record a start tick, sleep for 250 ms, then print the elapsed time using ticks_diff().",
+    outputCheck("250",/\bticks_diff\s*\(/)),
+  advancedLesson("Collect a sample history",2,"Keep multiple measurements in a list.",
+    "A list can hold successive readings. Append each measured temperature after measure() succeeds.",
+    "history = []\nfor n in [1, 2]:\n    history.append(n)",
+    "Read GPIO 15's DHT22 three times, waiting 2000 ms between reads. Append temperatures to a list and print it.",
+    (r,c)=>!r.error&&r.reads.length===3&&r.output.trim()==="[21.5, 22, 22.5]"&&/\.append\(/.test(c)),
+  advancedLesson("Smooth noisy readings",2,"Compute a mean for a sample window.",
+    "An average can smooth short fluctuations. Divide the sum by the number of values, and handle an empty list before dividing.",
+    "def mean(values):\n    if len(values) == 0:\n        return 0\n    return sum(values) / len(values)",
+    "Define mean(values), returning the average or 0 for an empty list. Define only.",
+    functionCheck("mean",[["print(mean([20, 22, 24]))\nprint(mean([]))","22\n0"]])),
+
+  advancedLesson("Configure the application",3,"Centralize hardware and timing settings.",
+    "Uppercase names conventionally identify settings that should remain constant. Keep pin numbers and intervals together near the top of the program.",
+    "DEVICE_NAME = \"station\"\nRETRY_MS = 3000",
+    "Set SENSOR_PIN to 15, INTERVAL_MS to 5000, and ALERT_C to 30. Print them in that order.",
+    outputCheck("15 5000 30",/\bSENSOR_PIN\s*=/)),
+  advancedLesson("Format a readable report",3,"Present measurements with consistent precision.",
+    "An f-string inserts values into text. The .1f format displays a number with one decimal place.",
+    'volts = 3.3\nprint(f"Voltage: {volts:.1f} V")',
+    'Set temperature to 21.5 and humidity to 48. Print exactly: Temp: 21.5 C | Humidity: 48.0 %',
+    outputCheck("Temp: 21.5 C | Humidity: 48.0 %",/\bf["']/)),
+  advancedLesson("Separate sensor acquisition",3,"Give one function one responsibility.",
+    "Separate reading hardware from reporting. A read_sample(sensor) function can return a dictionary for the rest of the application.",
+    'def read_level(pin):\n    return pin.value()',
+    'Define read_sample(sensor). Call measure(), then return a dictionary with "temperature" and "humidity". Define only.',
+    functionCheck("read_sample",[['from machine import Pin\nfrom dht import DHT22\ns = read_sample(DHT22(Pin(15)))\nprint(s["temperature"], s["humidity"])',"21.5 48"],['from machine import Pin\nfrom dht import DHT22\ns = read_sample(DHT22(Pin(15)))\nprint(s["temperature"], s["humidity"])',"12 90",{samples:[{temperature:12,humidity:90}]}]])),
+  advancedLesson("Recover from sensor errors",3,"Return a clear result when a read fails.",
+    "Sensor reads can raise OSError. Catch that error around the operation and return None to indicate that no sample is available.",
+    "def safe_read(device):\n    try:\n        return device.value()\n    except OSError:\n        return None",
+    "Define read_or_none(sensor). Try to measure and return its temperature. Return None on OSError. Define only.",
+    functionCheck("read_or_none",[['from machine import Pin\nfrom dht import DHT22\nprint(read_or_none(DHT22(Pin(15))))',"21.5"],['from machine import Pin\nfrom dht import DHT22\nprint(read_or_none(DHT22(Pin(15))))',"None",{samples:[{error:true}]}]])),
+  advancedLesson("Serialize a CSV row",3,"Prepare a compact record for logging.",
+    "CSV stores values separated by commas. A function can format a sample into a row for a file or serial stream. Keep units consistent.",
+    'value = 3.3\nrow = f"{value:.1f}"',
+    'Define csv_line(sample) returning temperature and humidity as one-decimal values separated by a comma. Define only.',
+    functionCheck("csv_line",[['print(csv_line({"temperature": 21.5, "humidity": 48}))',"21.5,48.0"],['print(csv_line({"temperature": -2, "humidity": 90.5}))',"-2.0,90.5"]])),
+  advancedLesson("Add an alert policy",3,"Turn measurements into status labels.",
+    "Keep policy in a small function so thresholds can change independently of sensor code. Check the most important condition first.",
+    'def level(n):\n    if n > 5:\n        return "HIGH"\n    return "OK"',
+    'Define status(sample, threshold=30). Return "HOT" if temperature is above threshold, otherwise "OK". Define only.',
+    functionCheck("status",[['print(status({"temperature": 31}))\nprint(status({"temperature": 25}, 26))\nprint(status({"temperature": 25}, 24))',"HOT\nOK\nHOT"]])),
+
+  advancedLesson("Specify valid samples",4,"Define the weather station's data contract.",
+    "Validate measurements before using or logging them. The DHT22 temperature range is -40 to 80 C and relative humidity is 0 to 100 percent.",
+    'def valid_count(n):\n    return n >= 0',
+    'Define valid_sample(sample) checking the "temperature" and "humidity" ranges. Return a boolean. Define only.',
+    functionCheck("valid_sample",[['print(valid_sample({"temperature": -40, "humidity": 100}))\nprint(valid_sample({"temperature": 81, "humidity": 50}))\nprint(valid_sample({"temperature": 20, "humidity": -1}))',"True\nFalse\nFalse"]])),
+  advancedLesson("Acquire and validate",4,"Combine hardware access with validation.",
+    "A hardware-facing function can measure, build a record, and reject out-of-range values. Return None for an invalid sample.",
+    'def package(t, h):\n    return {"temperature": t, "humidity": h}',
+    "Define read_valid(sensor). Measure, return a temperature/humidity dictionary for valid values, or None for invalid values. Define only.",
+    functionCheck("read_valid",[['from machine import Pin\nfrom dht import DHT22\ns = read_valid(DHT22(Pin(15)))\nprint(s["temperature"], s["humidity"])',"21.5 48"],['from machine import Pin\nfrom dht import DHT22\nprint(read_valid(DHT22(Pin(15))))',"None",{samples:[{temperature:99,humidity:50}]}]])),
+  advancedLesson("Retry a failed read",4,"Recover with a bounded retry policy.",
+    "A retry loop gives a transient failure another chance. Catch OSError and wait at least two seconds before trying the DHT22 again.",
+    "for attempt in range(2):\n    print(attempt)",
+    "Define poll(sensor) that tries up to twice. Return the temperature on success, or None after two OSErrors. Wait 2000 ms between attempts. Define only.",
+    functionCheck("poll",[['from machine import Pin\nfrom dht import DHT22\nprint(poll(DHT22(Pin(15))))',"22",{samples:[{error:true},{temperature:22,humidity:50}]}],['from machine import Pin\nfrom dht import DHT22\nprint(poll(DHT22(Pin(15))))',"None",{samples:[{error:true}]}]])),
+  advancedLesson("Schedule a station cycle",4,"Coordinate acquisition, output and delay.",
+    "The main loop coordinates smaller functions. Handle failed reads, report valid data, then wait before the next cycle.",
+    'from time import sleep_ms\nfor i in range(2):\n    print("cycle")\n    sleep_ms(5000)',
+    "Write a three-cycle station on GPIO 15. Measure and print temperature and humidity each cycle, waiting 5000 ms after each cycle.",
+    (r,c)=>!r.error&&r.reads.length===3&&r.reads.every((e,i)=>e.ok&&e.pin===15&&(!i||e.ms-r.reads[i-1].ms>=5000))&&r.output.trim().split("\n").length===3&&/\bfor\b|\bwhile\b/.test(c)),
+  advancedLesson("Weather station dry run",4,"Integrate the pieces in a bounded program.",
+    "Test a finite run before deploying a forever loop. Include settings, a reading function, validation, formatted output and error handling.",
+    'def report(t):\n    print(f"Temperature: {t:.1f} C")',
+    'Build a three-cycle DHT22 station on GPIO 15. Use functions, validate ranges, print labeled temperature and humidity, catch OSError, and wait 5000 ms per cycle.',
+    (r,c)=>stationCheck(r,c,false)),
+  advancedLesson("Deploy your weather station",4,"Write a complete continuous MicroPython application.",
+    "A deployed station runs continuously. Keep hardware settings at the top, separate reading and reporting, validate values, catch sensor errors and wait between cycles. The simulator stops after a few reads.",
+    'from time import sleep_ms\nwhile True:\n    print("heartbeat")\n    sleep_ms(5000)',
+    "From a blank editor, write main.py for a DHT22 on GPIO 15. Use functions and settings, validate temperature and humidity, print labeled readings, catch OSError, and wait 5000 ms between cycles. Run it against the simulated sensor.",
+    (r,c)=>stationCheck(r,c,true))
+];
+function stationCheck(r,code,continuous){
+  const hasLabels=x=>/temp/i.test(x)&&/humid/i.test(x);
+  const spaced=x=>x.reads.length>=3&&x.reads.every((e,i)=>e.pin===15&&(!i||e.ms-x.reads[i-1].ms>=5000));
+  const structure=/\bdef\s+\w+/.test(code)&&/\btry\s*:/.test(code)&&/\bexcept\s+OSError/.test(code);
+  if(r.error||!structure||!spaced(r)||!hasLabels(r.output)||(continuous&&!r.stopped))return false;
+  for(let samples of [
+    [{error:true},{temperature:22,humidity:51},{temperature:23,humidity:52}],
+    [{temperature:99,humidity:50},{temperature:21,humidity:48},{temperature:22,humidity:51}]
+  ]){
+    let test=runPractice(code,{samples,maxReads:3});
+    if(test.error||!spaced(test)||!hasLabels(test.output)||(continuous&&!test.stopped))return false;
+    if(samples[0].error&&!/error|fail/i.test(test.output))return false;
+    if(!samples[0].error&&!/invalid|range|skip/i.test(test.output))return false;
+  }
+  return true;
+}
+
+</script>
+<script>
+const lessons = [
+ {title:"Hello, MicroPython",icon:"⌨",tag:"Basics",desc:"Send your first message from a microcontroller.",teach:"MicroPython is a compact version of Python designed for microcontrollers. The print() function sends text to the console.",example:"print(\"Hello, board!\")",task:"Print the message Hello, board!",code:"# Your first program\nprint(\"Hello, board!\")",check:r=>r.output.includes("Hello, board!")},
+ {title:"Variables & values",icon:"x",tag:"Basics",desc:"Store sensor readings and work with numbers.",teach:"A variable gives a name to a value. Use = to assign a number, and print() to inspect it.",example:"temperature = 24\nprint(temperature)",task:"Set temperature to 28 and print it.",code:"temperature = 24\nprint(temperature)",check:r=>r.output.trim()==="28"},
+ {title:"Blink your first LED",icon:"✦",tag:"Hardware",desc:"Bring a digital pin to life with machine.Pin.",teach:"The machine module controls hardware. A Pin configured as OUT can switch a digital output on or off with value(1) and value(0).",example:"from machine import Pin\nled = Pin(25, Pin.OUT)\nled.value(1)",task:"Switch pin 25 on, then off.",code:"from machine import Pin\nled = Pin(25, Pin.OUT)\n# Turn the LED on and off\n",check:r=>{let e=r.events.filter(x=>x.pin===25).map(x=>x.value);return e.includes(1)&&e[e.length-1]===0}},
+ {title:"Loops & timing",icon:"↻",tag:"Control",desc:"Repeat actions at a steady rhythm.",teach:"A for loop repeats its indented body. range(3) produces three numbers. sleep_ms() pauses hardware for milliseconds. The simulator advances its clock instantly.",example:"from time import sleep_ms\nfor i in range(3):\n    print(i)\n    sleep_ms(200)",task:"Blink pin 25 three times with a 200 ms pause after each switch.",code:"from machine import Pin\nfrom time import sleep_ms\nled = Pin(25, Pin.OUT)\nfor i in range(3):\n    led.value(1)\n    sleep_ms(200)\n    # Add off and pause here\n",check:r=>{let e=r.events.filter(x=>x.pin===25);return e.filter(x=>x.value===1).length>=3&&e.filter(x=>x.value===0&&x.ms>0).length>=3&&e[e.length-1].value===0}},
+ {title:"Make decisions",icon:"◇",tag:"Control",desc:"Use conditions to respond to a sensor.",teach:"An if statement runs its indented code when a condition is true. Use else for the other case. Here a simulated reading stands in for a sensor.",example:"reading = 70\nif reading > 60:\n    print(\"High\")\nelse:\n    print(\"Low\")",task:"For reading 70, print High when it is above 60.",code:"reading = 70\nif reading > 60:\n    print(\"Low\")\nelse:\n    print(\"Low\")",check:r=>r.output.trim()==="High"},
+ {title:"Read a digital input",icon:"▣",tag:"Hardware",desc:"Learn how a button can control an output.",teach:"A digital input reads either 0 or 1 using value(). This simulator starts input pins at 0. A pull-up keeps a physical button input stable when it is open.",example:"from machine import Pin\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nprint(button.value())",task:"Read pin 14 as an input and print its value.",code:"from machine import Pin\n# Create the input and print its value\n",check:r=>r.output.trim()==="0"&&r.events.some(x=>x.pin===14)},
+ {title:"Write a function",icon:"ƒ",tag:"Python",desc:"Package reusable behavior into a function.",teach:"Define a function with def. Call it by name to run its body. Parameters let you pass in different values.",example:"def double(n):\n    return n * 2\nprint(double(4))",task:"Define double(n) and print double(4).",code:"def double(n):\n    return n\nprint(double(4))",check:r=>r.output.trim()==="8"},
+ {title:"LED signal project",icon:"⚑",tag:"Project",desc:"Combine timing, loops, and digital output.",teach:"Combine the tools you have learned to send a short signal. A long pause between pulses makes the pattern easy to recognize.",example:"led.value(1)\nsleep_ms(100)\nled.value(0)",task:"Send two pulses on pin 25, each at least 100 ms long.",code:"from machine import Pin\nfrom time import sleep_ms\nled = Pin(25, Pin.OUT)\n# Write your signal here\n",check:r=>{let e=r.events.filter(x=>x.pin===25),p=0;for(let i=1;i<e.length;i++)if(e[i-1].value===1&&e[i].value===0&&e[i].ms-e[i-1].ms>=100)p++;return p>=2}}
+];
+lessons.push(...advancedLessons);
+let saved={complete:[],runs:0,lab:""};
+try{Object.assign(saved,JSON.parse(localStorage.getItem("microquest")||"{}"))}catch(e){}
+if(!Array.isArray(saved.complete))saved.complete=[];
+saved.complete=[...new Set(saved.complete.filter(i=>Number.isInteger(i)&&i>=0&&i<lessons.length))];
+if(!saved.drafts||typeof saved.drafts!=="object")saved.drafts={};
+const oldLab="from machine import Pin\nfrom time import sleep_ms\n\nled = Pin(25, Pin.OUT)\nfor i in range(3):\n    led.value(1)\n    sleep_ms(300)\n    led.value(0)\n    sleep_ms(300)\n";
+if(saved.lab===oldLab)saved.lab="";
+const persist=()=>{try{localStorage.setItem("microquest",JSON.stringify(saved))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const $=id=>document.getElementById(id);
+let page="home",current=0,lastResult=null;
+const names={home:"Dashboard",path:"Learning path",advanced:"Higher learning",lab:"Code lab",rewards:"Rewards",lesson:"Lesson"};
+const xp=()=>saved.complete.length*100;
+const next=()=>lessons.findIndex((_,i)=>!saved.complete.includes(i));
+const foundationDone=()=>Array.from({length:8},(_,i)=>i).every(i=>saved.complete.includes(i));
+const advancedDone=()=>Array.from({length:30},(_,i)=>i+8).every(i=>saved.complete.includes(i));
+const canOpen=i=>Number.isInteger(i)&&i>=0&&i<lessons.length&&(i<8||(foundationDone()&&Array.from({length:i-8},(_,j)=>j+8).every(j=>saved.complete.includes(j))));
+function update(){
+ let level=Math.floor(xp()/200)+1;
+ $("level").textContent="Level "+level+" · "+(level===1?"Novice":level<4?"Builder":"Expert");
+ $("xpbar").style.width=(xp()%200/2)+"%";$("xplabel").textContent=(xp()%200)+" / 200 XP · "+xp()+" total";
+ $("crumb").textContent=names[page];document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===(page==="lesson"?(current<8?"path":"advanced"):page)));
+}
+function art(){
+ let pins="";for(let i=0;i<9;i++){let x=29+i*18;pins+='<rect x="'+x+'" y="0" width="9" height="12" rx="2" fill="#e7b975"/><rect x="'+x+'" y="147" width="9" height="12" rx="2" fill="#e7b975"/>'}
+ let traces="";for(let i=0;i<5;i++){let y=32+i*23;traces+='<path d="M 8 '+y+' H 39 L 55 '+(y+10)+' H 76 M 119 '+y+' H 144 L 157 '+(y-9)+' H 184" />'}
+ return '<svg viewBox="0 0 310 260" role="img" aria-label="Illustration of a microcontroller circuit board"><defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c6b7ff" opacity=".35"/></pattern><linearGradient id="pcb" x2="1" y2="1"><stop stop-color="#735cec"/><stop offset="1" stop-color="#38218c"/></linearGradient></defs><rect width="310" height="260" fill="url(#dots)"/><circle cx="160" cy="128" r="94" fill="#a78bff" opacity=".13"/><g transform="translate(65 66) rotate(-22 95 76) skewX(12)"><rect x="0" y="8" width="192" height="153" rx="13" fill="#21163e"/><rect width="192" height="153" rx="13" fill="url(#pcb)" stroke="#b9a5ff" stroke-width="2"/><g transform="translate(0 -3)">'+pins+'</g><g stroke="#c6adff" opacity=".65" stroke-width="2" fill="none">'+traces+'</g><rect x="72" y="43" width="58" height="65" rx="5" fill="#251b4d" stroke="#ad98ff" stroke-width="2"/><rect x="79" y="50" width="44" height="51" rx="3" fill="#40316f"/><path d="M90 71h22m-22 7h15m-15 7h20" stroke="#b2a2fa" stroke-width="2"/><rect x="-7" y="52" width="26" height="38" rx="4" fill="#c7c7e4" stroke="#eee9ff"/><circle cx="163" cy="29" r="7" fill="#74efb3"/><circle cx="163" cy="29" r="12" fill="#74efb3" opacity=".2"/><circle cx="15" cy="15" r="4" fill="#2b205b"/><circle cx="177" cy="138" r="4" fill="#2b205b"/></g><g fill="#d8caff"><path d="M47 51l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M267 179l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>'
+}
+function go(p){page=p;lastResult=null;render();window.scrollTo(0,0)}
+function openLesson(i){if(!canOpen(i)){go(i>=8?"advanced":"path");return}current=i;go("lesson")}
+function card(l,i){return '<article class="card"><div class="icon">'+l.icon+'</div><div class="meta">LESSON '+String(i+1).padStart(2,"0")+' · '+l.tag.toUpperCase()+'</div><h3>'+l.title+'</h3><p>'+l.desc+'</p><button class="link" onclick="openLesson('+i+')">'+(saved.complete.includes(i)?"Review lesson":"Open lesson")+' →</button></article>'}
+function home(){
+ let n=next(),l=lessons[n<0?lessons.length-1:n];
+ return '<div class="intro"><div class="eyebrow">Learning dashboard</div><h1>MicroPython learning hub</h1><p>Build real microcontroller skills, one mission at a time.</p></div><section class="hero"><div class="hero-copy"><span class="eyebrow">✦ '+(n<0?"Path complete":"Next mission · "+String(n+1).padStart(2,"0"))+'</span><h2>'+l.title+'</h2><p>'+l.desc+' Practice safely on a virtual board.</p><button class="primary" onclick="openLesson('+(n<0?lessons.length-1:n)+')">'+(n<0?"Review mission":"Start mission")+' <span>→</span></button></div><div class="art">'+art()+'</div></section>'+
+ '<div class="stats"><div class="stat"><span class="symbol">⚡</span><div><strong>'+xp()+'</strong><small>XP earned</small></div></div><div class="stat"><span class="symbol">▤</span><div><strong>'+saved.complete.length+' / '+lessons.length+'</strong><small>Lessons complete</small></div></div><div class="stat"><span class="symbol">♜</span><div><strong>'+badges().filter(b=>b.earned).length+'</strong><small>Badges unlocked</small></div></div></div>'+
+ tipPanel()+advancedBanner()+'<div class="section-head"><h2>Explore lessons</h2><button class="link" onclick="go(\'path\')">Foundation path →</button></div><div class="cards">'+lessons.slice(0,3).map(card).join("")+'</div>';
+}
+function advancedBanner(){
+ return '<section class="advanced-banner"><div><div class="eyebrow">30 more lessons</div><h3>Higher learning · Weather station</h3><p>'+(foundationDone()?"Your advanced course is unlocked.":"Complete the first 8 lessons to unlock the advanced course.")+'</p></div><button class="secondary" onclick="go(\'advanced\')">Explore course →</button></section>';
+}
+function tipPanel(){
+ return '<section class="tip-panel"><div class="tip-heading"><div class="tip-icon" aria-hidden="true">✦</div><div class="tip-copy"><div class="eyebrow">Learning tip</div><p>Grab a note pad and document your learning. Notes will always come in handy</p></div></div></section>';
+}
+function lessonRow(l,i){
+ let done=saved.complete.includes(i),open=canOpen(i);
+ return '<article class="pathrow"><div class="num">'+(done?"✓":String(i+1).padStart(2,"0"))+'</div><div class="desc"><h3>'+l.title+'</h3><p>'+l.desc+'</p></div><span class="pill '+(done?"done":"")+'">'+(done?"Complete":open?"100 XP":"Locked")+'</span><button class="secondary" '+(open?'onclick="openLesson('+i+')"':'disabled')+'>'+(done?"Review":open?"Open →":"Locked")+'</button></article>';
+}
+function path(){return '<div class="intro"><div class="eyebrow">Course map</div><h1>Foundation path</h1><p>Eight missions from your first print to a hardware project. Complete them in any order.</p></div><div class="pathlist">'+lessons.slice(0,8).map(lessonRow).join("")+'</div>'+advancedBanner()}
+const chapters=["Data and algorithms","Functions and reliability","Hardware integration","Application design","Weather station project"];
+function hardwareGuide(){
+ return '<details class="hardware-guide"><summary>Pico and DHT22 setup guide</summary><p>Use a standard Raspberry Pi Pico running MicroPython and a DHT22 (AM2302) sensor. Disconnect power before wiring.</p><ul><li>Sensor VCC → Pico 3V3 (physical pin 36)</li><li>Sensor GND → Pico GND (physical pin 38)</li><li>Sensor DATA → GP15 (physical pin 20)</li><li>For a bare DHT22, add a 4.7–10 kΩ pull-up resistor between DATA and 3V3. Check your module’s pin labels and whether it already has a pull-up.</li></ul><p>Install the matching Pico MicroPython UF2 using BOOTSEL. In Thonny, select the MicroPython Raspberry Pi Pico interpreter and save your program to the board as <b>main.py</b>. Reset the board and view output in the serial shell.</p><p><a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html" target="_blank" rel="noopener">Raspberry Pi MicroPython setup</a> · <a href="https://docs.micropython.org/en/latest/esp8266/tutorial/dht.html" target="_blank" rel="noopener">MicroPython DHT reference</a></p></details>';
+}
+function advanced(){
+ let count=saved.complete.filter(i=>i>=8).length;
+ let intro='<div class="intro"><div class="eyebrow">Advanced course · '+count+' / 30 complete</div><h1>Higher learning</h1><p>Build a complete weather station, from data handling and reliable sensor reads to a program you can save to a Pico.</p></div>';
+ if(!foundationDone())return intro+'<section class="panel"><span class="pill">Locked</span><h3>Finish the foundation first</h3><p>Complete all eight foundation lessons to unlock the 30 advanced missions.</p><button class="primary" style="margin-top:12px" onclick="go(\'path\')">Open foundation path →</button></section>';
+ return intro+hardwareGuide()+chapters.map((name,ch)=>'<div class="section-head"><h2>'+String(ch+1).padStart(2,"0")+' · '+name+'</h2></div><div class="pathlist">'+lessons.slice(8+ch*6,14+ch*6).map((l,j)=>lessonRow(l,8+ch*6+j)).join("")+'</div>').join("")+(advancedDone()?referenceButton():"");
+}
+function badges(){return [{icon:"✦",name:"First steps",desc:"Complete any lesson",earned:saved.complete.length>=1},{icon:"⚡",name:"Pin pilot",desc:"Complete the LED lesson",earned:saved.complete.includes(2)},{icon:"↻",name:"Loop master",desc:"Complete loops & timing",earned:saved.complete.includes(3)},{icon:"♜",name:"Foundation champion",desc:"Complete the eight foundation lessons",earned:foundationDone()},{icon:"◆",name:"Advanced builder",desc:"Complete 15 higher-learning lessons",earned:saved.complete.filter(i=>i>=8).length>=15},{icon:"☀",name:"Weather engineer",desc:"Complete the weather station project",earned:advancedDone()}]}
+function rewards(){return '<div class="intro"><div class="eyebrow">Achievements</div><h1>Your rewards</h1><p>Earn 100 XP for each completed mission and collect badges along the way.</p></div><div class="cards">'+badges().map(b=>'<article class="card badge '+(b.earned?"":"locked")+'"><div class="icon">'+b.icon+'</div><h3>'+b.name+'</h3><p>'+b.desc+'</p><span class="pill '+(b.earned?"done":"")+'">'+(b.earned?"Unlocked":"Locked")+'</span></article>').join("")+'</div>'}
+function downloadText(text,name){
+ let url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+ let a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadReference(){downloadText(weatherFirmware,"main.py")}
+function referenceButton(){return '<section class="advanced-banner"><div><div class="eyebrow">Project complete</div><h3>Weather station reference</h3><p>Download a complete example to compare with your own program.</p></div><button class="secondary" onclick="downloadReference()">Download main.py</button></section>'}
+function editor(code){return '<div class="editor"><div class="editor-head"><span>● &nbsp; main.py</span><span>MicroPython practice</span></div><textarea id="code" spellcheck="false" aria-label="Python code editor">'+esc(code)+'</textarea><div class="editor-actions"><button class="primary" id="run">▶ Run code</button><button class="secondary" id="reset">Clear</button><button class="secondary" id="download">Save .py</button></div></div><div class="console" id="console" aria-live="polite">Console ready. Run your code to see output.</div><div class="board" id="board"><span class="led"></span> Virtual pin output</div><div id="result" aria-live="polite"></div>'}
+function lesson(){
+ let l=lessons[current],draft=typeof saved.drafts[current]==="string"?saved.drafts[current]:"";
+ return '<button class="link back" onclick="go(\''+(current<8?"path":"advanced")+'\')">← '+(current<8?"Foundation path":"Higher learning")+'</button><div class="intro"><div class="eyebrow">Mission '+String(current+1).padStart(2,"0")+' · '+l.tag+'</div><h1>'+l.title+'</h1><p>'+l.desc+'</p></div><div class="workspace"><section class="panel"><span class="pill">Learn</span><h3>How it works</h3><p>'+l.teach+'</p><h3>Your challenge</h3><p>'+l.task+'</p><details><summary>Show an example</summary><pre>'+esc(l.example)+'</pre></details><p class="muted">Write your own code, then run it to check the mission. Your draft is saved in this browser. Each lesson awards 100 XP once.</p>'+(current>=20?hardwareGuide():"")+'</section><section>'+editor(draft)+'</section></div>';
+}
+function lab(){return '<div class="intro"><div class="eyebrow">Playground</div><h1>Code lab</h1><p>Experiment with Python, simulated pins, and timing. The virtual board shows the final pin state.</p></div><div class="workspace"><section class="panel"><span class="pill">Quick reference</span><h3>Virtual hardware</h3><p>Import Pin from machine and use value(1) or value(0) to change an output.</p><pre>from machine import Pin\nfrom time import sleep_ms\nled = Pin(25, Pin.OUT)\nled.value(1)\nsleep_ms(500)</pre><h3>Simulator limits</h3><p>Runs a Python subset with simulated machine.Pin and time. Timing is virtual. Use a real MicroPython board for physical hardware.</p></section><section>'+editor(saved.lab)+'</section></div>'}
+function bind(){
+ if(!$("code"))return;
+ let box=$("code"),lessonPage=page==="lesson",lessonIndex=current;
+ box.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();box.setRangeText("    ",box.selectionStart,box.selectionEnd,"end");box.dispatchEvent(new Event("input"))}});
+ box.addEventListener("input",()=>{if(page==="lab")saved.lab=box.value;else if(lessonPage)saved.drafts[lessonIndex]=box.value;persist()});
+ $("reset").onclick=()=>{if(box.value&&!confirm("Clear your current code draft?"))return;box.value="";box.dispatchEvent(new Event("input"));$("console").textContent="Editor cleared.";$("result").innerHTML=""};
+ $("download").onclick=()=>downloadText(box.value,"main.py");
+ $("run").onclick=async()=>{
+  $("run").disabled=true;$("console").textContent="Running…";$("result").innerHTML="";
+  try{
+   let r=runPractice(box.value);saved.runs++;persist();
+   $("console").textContent=(r.output||"")+(r.error?"\n"+r.error:(!r.output?"Program finished successfully.":""));$("console").classList.toggle("error",!!r.error);
+   let ev=r.events||[],pins={};ev.forEach(e=>pins[e.pin]=e.value);
+   $("board").innerHTML=Object.keys(pins).length?Object.keys(pins).map(p=>'<span class="led '+(pins[p]?"on":"")+'"></span><span>Pin '+esc(p)+' · '+(pins[p]?"HIGH":"LOW")+'</span>').join(""):'<span class="led"></span> No pin activity';
+   if(page==="lesson"&&!r.error){
+    if(lessons[current].check(r,box.value)){
+     let fresh=!saved.complete.includes(current);if(fresh){saved.complete.push(current);persist();update()}
+     let following=next();
+     $("result").innerHTML='<div class="notice">✓ Mission complete! '+(fresh?"+100 XP earned.":"Already completed.")+'</div><button class="primary" style="margin-top:12px" onclick="'+(following>=0?'openLesson('+following+')':"go('rewards')")+'">'+(following>=0?"Next lesson →":"View rewards →")+'</button>'+(advancedDone()?'<div style="margin-top:12px">'+referenceButton()+'</div>':"");
+    }else $("result").innerHTML='<div class="notice">Code ran. Check the challenge and try again.</div>';
+   }
+  }catch(e){$("console").textContent="Could not run this program: "+e.message}
+  finally{if($("run"))$("run").disabled=false}
+ };
+}
+function render(){update();$("content").innerHTML=({home,path,advanced,lab,rewards,lesson}[page])();bind()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));render();
+
+</script>
+</body>
+</html>

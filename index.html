@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroQuest — MicroPython Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">▦</div><div><strong>MicroQuest</strong><small>PYTHON ACADEMY</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button data-page="home"><span>◈</span> Dashboard</button>
+    <button data-page="path"><span>▤</span> Learning path</button>
+    <button data-page="advanced"><span>◆</span> Higher learning</button>
+    <button data-page="lab"><span>⌘</span> Code lab</button>
+    <button data-page="rewards"><span>♜</span> Rewards</button>
+  </nav>
+  <div class="profile"><div class="avatar">⚡</div><div><strong>Explorer</strong><small id="level">Level 1 · Novice</small></div></div>
+  <div class="xp-track"><div id="xpbar"></div></div><div class="xp-label" id="xplabel">0 / 200 XP</div>
+</aside>
+<main>
+  <header class="top"><div class="crumb">MicroPython Academy <span>/</span> <b id="crumb">Dashboard</b></div><div class="online"><i></i> Simulator ready</div></header>
+  <div id="content" class="content"></div>
+</main>
+</div>
+<script src="runtime.js"></script>
+<script src="advanced.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
