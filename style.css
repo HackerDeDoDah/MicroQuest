@@ -24,3 +24,12 @@ button:disabled{cursor:default;opacity:.55}
 .twin-controls input[type=checkbox]{accent-color:var(--purple)}
 .twin-panel .muted{font-size:12px;margin-top:6px}
 @media(max-width:700px){.twin-layout{grid-template-columns:1fr}}
+.account-panel{max-width:570px}
+.account-form{display:grid;gap:10px;margin-top:18px}
+.account-form label{font-size:14px;font-weight:700;color:var(--ink)}
+.account-form input:not([type=checkbox]){width:100%;border:1px solid #cfcedd;border-radius:10px;background:#fff;color:var(--ink);padding:12px;font:inherit}
+.account-form .remember{display:flex;align-items:center;gap:8px;font-weight:500}
+.account-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.account-status{margin-top:12px;padding:12px;border-radius:10px;background:#e2f5eb;color:#216b50;font-size:14px;overflow-wrap:anywhere}
+.account-status.bad{background:#ffeded;color:#9b3030}
+.account-status[hidden]{display:none}

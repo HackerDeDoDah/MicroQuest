@@ -9,19 +9,17 @@ const lessons = [
  {title:"LED signal project",icon:"⚑",tag:"Project",desc:"Combine timing, loops, and digital output.",teach:"Combine the tools you have learned to send a short signal. A long pause between pulses makes the pattern easy to recognize.",example:"led.value(1)\nsleep_ms(100)\nled.value(0)",task:"Send two pulses on pin 25, each at least 100 ms long.",code:"from machine import Pin\nfrom time import sleep_ms\nled = Pin(25, Pin.OUT)\n# Write your signal here\n",check:r=>{let e=r.events.filter(x=>x.pin===25),p=0;for(let i=1;i<e.length;i++)if(e[i-1].value===1&&e[i].value===0&&e[i].ms-e[i-1].ms>=100)p++;return p>=2}}
 ];
 lessons.push(...advancedLessons);
-let saved={complete:[],runs:0,lab:""};
-try{Object.assign(saved,JSON.parse(localStorage.getItem("microquest")||"{}"))}catch(e){}
-if(!Array.isArray(saved.complete))saved.complete=[];
-saved.complete=[...new Set(saved.complete.filter(i=>Number.isInteger(i)&&i>=0&&i<lessons.length))];
-if(!saved.drafts||typeof saved.drafts!=="object")saved.drafts={};
-if(!saved.projectSteps||typeof saved.projectSteps!=="object")saved.projectSteps={};
+let saved=normalizeProgress(readJson(localStorage,"microquest"));
 const oldLab="from machine import Pin\nfrom time import sleep_ms\n\nled = Pin(25, Pin.OUT)\nfor i in range(3):\n    led.value(1)\n    sleep_ms(300)\n    led.value(0)\n    sleep_ms(300)\n";
 if(saved.lab===oldLab)saved.lab="";
-const persist=()=>{try{localStorage.setItem("microquest",JSON.stringify(saved))}catch(e){}};
+const persist=()=>{
+ if(accountState.session&&accountState.ready)accountProgressChanged();
+ else writeJson(localStorage,"microquest",saved);
+};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const $=id=>document.getElementById(id);
 let page="home",current=0,lastResult=null,currentProject=0,projectStage=0,simTimer=null;
-const names={home:"Dashboard",path:"Learning path",advanced:"Higher learning",projects:"Project workshop",project:"Project",projectLesson:"Project challenge",lab:"Code lab",rewards:"Rewards",lesson:"Lesson"};
+const names={home:"Dashboard",path:"Learning path",advanced:"Higher learning",projects:"Project workshop",project:"Project",projectLesson:"Project challenge",lab:"Code lab",rewards:"Rewards",lesson:"Lesson",account:"Account"};
 const projectCount=p=>Math.max(0,Math.min(3,Number(saved.projectSteps[p.id])||0));
 const xp=()=>saved.complete.length*100+projects.reduce((n,p)=>n+projectCount(p)*50,0);
 const next=()=>lessons.findIndex((_,i)=>!saved.complete.includes(i));
@@ -117,5 +115,5 @@ function bind(){
   finally{if($("run"))$("run").disabled=false}
  };
 }
-function render(){update();$("content").innerHTML=({home,path,advanced,lab,rewards,lesson,projects:projectWorkshop,project:projectDetail,projectLesson}[page])();bind();bindTwin()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));render();
+function render(){update();$("content").innerHTML=({home,path,advanced,lab,rewards,lesson,projects:projectWorkshop,project:projectDetail,projectLesson,account:accountPage}[page])();bind();bindTwin();bindAccount()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));render();initAccount();
