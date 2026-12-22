@@ -14,14 +14,16 @@ try{Object.assign(saved,JSON.parse(localStorage.getItem("microquest")||"{}"))}ca
 if(!Array.isArray(saved.complete))saved.complete=[];
 saved.complete=[...new Set(saved.complete.filter(i=>Number.isInteger(i)&&i>=0&&i<lessons.length))];
 if(!saved.drafts||typeof saved.drafts!=="object")saved.drafts={};
+if(!saved.projectSteps||typeof saved.projectSteps!=="object")saved.projectSteps={};
 const oldLab="from machine import Pin\nfrom time import sleep_ms\n\nled = Pin(25, Pin.OUT)\nfor i in range(3):\n    led.value(1)\n    sleep_ms(300)\n    led.value(0)\n    sleep_ms(300)\n";
 if(saved.lab===oldLab)saved.lab="";
 const persist=()=>{try{localStorage.setItem("microquest",JSON.stringify(saved))}catch(e){}};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const $=id=>document.getElementById(id);
-let page="home",current=0,lastResult=null;
-const names={home:"Dashboard",path:"Learning path",advanced:"Higher learning",lab:"Code lab",rewards:"Rewards",lesson:"Lesson"};
-const xp=()=>saved.complete.length*100;
+let page="home",current=0,lastResult=null,currentProject=0,projectStage=0,simTimer=null;
+const names={home:"Dashboard",path:"Learning path",advanced:"Higher learning",projects:"Project workshop",project:"Project",projectLesson:"Project challenge",lab:"Code lab",rewards:"Rewards",lesson:"Lesson"};
+const projectCount=p=>Math.max(0,Math.min(3,Number(saved.projectSteps[p.id])||0));
+const xp=()=>saved.complete.length*100+projects.reduce((n,p)=>n+projectCount(p)*50,0);
 const next=()=>lessons.findIndex((_,i)=>!saved.complete.includes(i));
 const foundationDone=()=>Array.from({length:8},(_,i)=>i).every(i=>saved.complete.includes(i));
 const advancedDone=()=>Array.from({length:30},(_,i)=>i+8).every(i=>saved.complete.includes(i));
@@ -30,21 +32,21 @@ function update(){
  let level=Math.floor(xp()/200)+1;
  $("level").textContent="Level "+level+" · "+(level===1?"Novice":level<4?"Builder":"Expert");
  $("xpbar").style.width=(xp()%200/2)+"%";$("xplabel").textContent=(xp()%200)+" / 200 XP · "+xp()+" total";
- $("crumb").textContent=names[page];document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===(page==="lesson"?(current<8?"path":"advanced"):page)));
+ $("crumb").textContent=names[page];document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===(page==="lesson"?(current<8?"path":"advanced"):page.startsWith("project")?"projects":page)));
 }
 function art(){
  let pins="";for(let i=0;i<9;i++){let x=29+i*18;pins+='<rect x="'+x+'" y="0" width="9" height="12" rx="2" fill="#e7b975"/><rect x="'+x+'" y="147" width="9" height="12" rx="2" fill="#e7b975"/>'}
  let traces="";for(let i=0;i<5;i++){let y=32+i*23;traces+='<path d="M 8 '+y+' H 39 L 55 '+(y+10)+' H 76 M 119 '+y+' H 144 L 157 '+(y-9)+' H 184" />'}
  return '<svg viewBox="0 0 310 260" role="img" aria-label="Illustration of a microcontroller circuit board"><defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c6b7ff" opacity=".35"/></pattern><linearGradient id="pcb" x2="1" y2="1"><stop stop-color="#735cec"/><stop offset="1" stop-color="#38218c"/></linearGradient></defs><rect width="310" height="260" fill="url(#dots)"/><circle cx="160" cy="128" r="94" fill="#a78bff" opacity=".13"/><g transform="translate(65 66) rotate(-22 95 76) skewX(12)"><rect x="0" y="8" width="192" height="153" rx="13" fill="#21163e"/><rect width="192" height="153" rx="13" fill="url(#pcb)" stroke="#b9a5ff" stroke-width="2"/><g transform="translate(0 -3)">'+pins+'</g><g stroke="#c6adff" opacity=".65" stroke-width="2" fill="none">'+traces+'</g><rect x="72" y="43" width="58" height="65" rx="5" fill="#251b4d" stroke="#ad98ff" stroke-width="2"/><rect x="79" y="50" width="44" height="51" rx="3" fill="#40316f"/><path d="M90 71h22m-22 7h15m-15 7h20" stroke="#b2a2fa" stroke-width="2"/><rect x="-7" y="52" width="26" height="38" rx="4" fill="#c7c7e4" stroke="#eee9ff"/><circle cx="163" cy="29" r="7" fill="#74efb3"/><circle cx="163" cy="29" r="12" fill="#74efb3" opacity=".2"/><circle cx="15" cy="15" r="4" fill="#2b205b"/><circle cx="177" cy="138" r="4" fill="#2b205b"/></g><g fill="#d8caff"><path d="M47 51l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M267 179l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>'
 }
-function go(p){page=p;lastResult=null;render();window.scrollTo(0,0)}
+function go(p){if(simTimer!==null){clearInterval(simTimer);simTimer=null}page=p;lastResult=null;render();window.scrollTo(0,0)}
 function openLesson(i){if(!canOpen(i)){go(i>=8?"advanced":"path");return}current=i;go("lesson")}
 function card(l,i){return '<article class="card"><div class="icon">'+l.icon+'</div><div class="meta">LESSON '+String(i+1).padStart(2,"0")+' · '+l.tag.toUpperCase()+'</div><h3>'+l.title+'</h3><p>'+l.desc+'</p><button class="link" onclick="openLesson('+i+')">'+(saved.complete.includes(i)?"Review lesson":"Open lesson")+' →</button></article>'}
 function home(){
  let n=next(),l=lessons[n<0?lessons.length-1:n];
  return '<div class="intro"><div class="eyebrow">Learning dashboard</div><h1>MicroPython learning hub</h1><p>Build real microcontroller skills, one mission at a time.</p></div><section class="hero"><div class="hero-copy"><span class="eyebrow">✦ '+(n<0?"Path complete":"Next mission · "+String(n+1).padStart(2,"0"))+'</span><h2>'+l.title+'</h2><p>'+l.desc+' Practice safely on a virtual board.</p><button class="primary" onclick="openLesson('+(n<0?lessons.length-1:n)+')">'+(n<0?"Review mission":"Start mission")+' <span>→</span></button></div><div class="art">'+art()+'</div></section>'+
  '<div class="stats"><div class="stat"><span class="symbol">⚡</span><div><strong>'+xp()+'</strong><small>XP earned</small></div></div><div class="stat"><span class="symbol">▤</span><div><strong>'+saved.complete.length+' / '+lessons.length+'</strong><small>Lessons complete</small></div></div><div class="stat"><span class="symbol">♜</span><div><strong>'+badges().filter(b=>b.earned).length+'</strong><small>Badges unlocked</small></div></div></div>'+
- tipPanel()+advancedBanner()+'<div class="section-head"><h2>Explore lessons</h2><button class="link" onclick="go(\'path\')">Foundation path →</button></div><div class="cards">'+lessons.slice(0,3).map(card).join("")+'</div>';
+ tipPanel()+advancedBanner()+'<section class="advanced-banner"><div><div class="eyebrow">6 ESP32 builds</div><h3>Project workshop</h3><p>Explore a drone digital twin, handheld controller and sensor projects.</p></div><button class="secondary" onclick="go(\'projects\')">Open workshop →</button></section><div class="section-head"><h2>Explore lessons</h2><button class="link" onclick="go(\'path\')">Foundation path →</button></div><div class="cards">'+lessons.slice(0,3).map(card).join("")+'</div>';
 }
 function advancedBanner(){
  return '<section class="advanced-banner"><div><div class="eyebrow">30 more lessons</div><h3>Higher learning · Weather station</h3><p>'+(foundationDone()?"Your advanced course is unlocked.":"Complete the first 8 lessons to unlock the advanced course.")+'</p></div><button class="secondary" onclick="go(\'advanced\')">Explore course →</button></section>';
@@ -84,8 +86,9 @@ function lab(){return '<div class="intro"><div class="eyebrow">Playground</div><
 function bind(){
  if(!$("code"))return;
  let box=$("code"),lessonPage=page==="lesson",lessonIndex=current;
+ let projectPage=page==="projectLesson",projectIndex=currentProject,stageIndex=projectStage;
  box.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();box.setRangeText("    ",box.selectionStart,box.selectionEnd,"end");box.dispatchEvent(new Event("input"))}});
- box.addEventListener("input",()=>{if(page==="lab")saved.lab=box.value;else if(lessonPage)saved.drafts[lessonIndex]=box.value;persist()});
+ box.addEventListener("input",()=>{if(page==="lab")saved.lab=box.value;else if(lessonPage)saved.drafts[lessonIndex]=box.value;else if(projectPage)saved.drafts[projects[projectIndex].id+":"+stageIndex]=box.value;persist()});
  $("reset").onclick=()=>{if(box.value&&!confirm("Clear your current code draft?"))return;box.value="";box.dispatchEvent(new Event("input"));$("console").textContent="Editor cleared.";$("result").innerHTML=""};
  $("download").onclick=()=>downloadText(box.value,"main.py");
  $("run").onclick=async()=>{
@@ -95,6 +98,14 @@ function bind(){
    $("console").textContent=(r.output||"")+(r.error?"\n"+r.error:(!r.output?"Program finished successfully.":""));$("console").classList.toggle("error",!!r.error);
    let ev=r.events||[],pins={};ev.forEach(e=>pins[e.pin]=e.value);
    $("board").innerHTML=Object.keys(pins).length?Object.keys(pins).map(p=>'<span class="led '+(pins[p]?"on":"")+'"></span><span>Pin '+esc(p)+' · '+(pins[p]?"HIGH":"LOW")+'</span>').join(""):'<span class="led"></span> No pin activity';
+   if(page==="projectLesson"&&!r.error){
+    let p=projects[currentProject],s=p.stages[projectStage];
+    if(s.check(r,box.value)){
+     let fresh=projectStage>=projectCount(p);
+     if(fresh){saved.projectSteps[p.id]=projectStage+1;persist();update()}
+     $("result").innerHTML='<div class="notice">✓ Challenge complete! '+(fresh?"+50 XP earned.":"Already completed.")+'</div><button class="primary" style="margin-top:12px" onclick="'+(projectStage<2?'openProjectStage('+(projectStage+1)+')':"go('project')")+'">'+(projectStage<2?"Next challenge →":"Return to project →")+'</button>';
+    }else $("result").innerHTML='<div class="notice">Check the challenge and try again.</div>';
+   }
    if(page==="lesson"&&!r.error){
     if(lessons[current].check(r,box.value)){
      let fresh=!saved.complete.includes(current);if(fresh){saved.complete.push(current);persist();update()}
@@ -106,5 +117,5 @@ function bind(){
   finally{if($("run"))$("run").disabled=false}
  };
 }
-function render(){update();$("content").innerHTML=({home,path,advanced,lab,rewards,lesson}[page])();bind()}
+function render(){update();$("content").innerHTML=({home,path,advanced,lab,rewards,lesson,projects:projectWorkshop,project:projectDetail,projectLesson}[page])();bind();bindTwin()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));render();

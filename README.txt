@@ -24,3 +24,14 @@ board. Test on real hardware and check your sensor's pin labels first.
 References
 https://www.raspberrypi.com/documentation/microcontrollers/micropython.html
 https://docs.micropython.org/en/latest/esp8266/tutorial/dht.html
+
+Project workshop
+Six ESP32 builds include 18 blank-editor challenges and downloadable main.py
+references. The drone twin and handheld controller use two classic ESP32 boards
+over a local Wi-Fi access point. They are a bench-only teaching model and do
+not drive flight motors. Use a dedicated, properly configured flight controller
+for any actual aircraft. Wiring and setup are shown in each project.
+
+ESP32 references
+https://docs.micropython.org/en/latest/esp32/quickref.html
+https://docs.micropython.org/en/latest/library/network.WLAN.html
