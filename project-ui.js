@@ -26,7 +26,7 @@ function projectDetail(){
 function projectLesson(){
  let p=projects[currentProject],s=p.stages[projectStage],key=p.id+":"+projectStage;
  let draft=typeof saved.drafts[key]==="string"?saved.drafts[key]:"";
- return '<button class="link back" onclick="go(\'project\')">← '+p.title+'</button><div class="intro"><div class="eyebrow">Project challenge '+(projectStage+1)+' / 3</div><h1>'+s.title+'</h1><p>'+p.title+'</p></div><div class="workspace"><section class="panel"><span class="pill">Learn</span><h3>How it works</h3><p>'+s.teach+'</p><h3>Your challenge</h3><p>'+s.task+'</p><details><summary>Show an example</summary><pre>'+esc(s.example)+'</pre></details><p class="muted">Start with a blank editor. Your own draft is saved in this browser.</p></section><section>'+editor(draft)+'</section></div>';
+ return '<button class="link back" onclick="go(\'project\')">← '+p.title+'</button><div class="intro"><div class="eyebrow">Project challenge '+(projectStage+1)+' / 3</div><h1>'+s.title+'</h1><p>'+p.title+'</p></div>'+tutorialPanel(s,projectTutorialBoards[currentProject][projectStage])+'<div class="workspace"><section class="panel"><span class="pill">Learn</span><h3>How it works</h3><p>'+s.teach+'</p><h3>Your challenge</h3><p>'+s.task+'</p><details><summary>Show an example</summary><pre>'+esc(s.example)+'</pre></details><p class="muted">Start with a blank editor. Your own draft is saved in this browser.</p></section><section>'+editor(draft)+'</section></div>';
 }
 function downloadProject(){downloadText(projectFirmware[projects[currentProject].id],"main.py")}
 const twinSim={x:0,y:0,vx:0,vy:0};

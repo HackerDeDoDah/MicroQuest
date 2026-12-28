@@ -33,3 +33,27 @@ button:disabled{cursor:default;opacity:.55}
 .account-status{margin-top:12px;padding:12px;border-radius:10px;background:#e2f5eb;color:#216b50;font-size:14px;overflow-wrap:anywhere}
 .account-status.bad{background:#ffeded;color:#9b3030}
 .account-status[hidden]{display:none}
+
+.tutorial{margin:0 0 20px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.tutorial-heading,.tutorial-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tutorial-heading{justify-content:space-between;margin-bottom:15px}
+.tutorial-duration,.tutorial-meta,.tutorial-rate{font-size:13px;color:var(--muted)}
+.tutorial-stage{background:radial-gradient(ellipse at top,#493780,#22213e 75%);border-radius:15px;padding:clamp(12px,3vw,28px);color:#eae3ff;overflow:hidden}
+.tutorial-flow{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.4vw,18px)}
+.tutorial-node{flex:1;min-width:0;max-width:240px;min-height:125px;border:1px solid #7769aa;border-radius:13px;background:#393252;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;text-align:center;color:#c6bde3;transition:background .3s,border-color .3s,transform .3s}
+.tutorial-node svg{width:45px;height:45px}
+.tutorial-node small{font-size:10px;letter-spacing:1px}
+.tutorial-node strong{font-size:clamp(12px,1.4vw,16px);line-height:1.3}
+.tutorial-node.current{color:#fff;background:#5e49ad;border-color:#c7baff;box-shadow:0 0 20px #b6a2ff55;animation:tutorial-pulse 2s ease-in-out infinite}
+.tutorial-node.visited{border-color:#9c8ed8;color:#e0d7ff}
+.tutorial-arrow{font-size:24px;color:#b8a7ff;animation:tutorial-arrow 1.6s ease-in-out infinite}
+@keyframes tutorial-pulse{50%{transform:translateY(-3px);box-shadow:0 0 25px #b6a2ff88}}
+@keyframes tutorial-arrow{50%{opacity:.55;transform:translateX(3px)}}
+.tutorial-controls{margin-top:14px}
+.tutorial-rate{display:flex;align-items:center;gap:6px}
+.tutorial-rate select{font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:7px}
+.tutorial-progress{height:5px;background:#e6e1f6;border-radius:8px;overflow:hidden;margin:15px 0 5px}
+#tutorial-progress{height:100%;background:var(--purple);transition:width .1s linear}
+.tutorial-caption{padding:12px;background:#f5f3ff;border-radius:10px;color:var(--ink);line-height:1.55;margin-top:9px;font-size:15px}
+@media(max-width:540px){.tutorial{padding:14px}.tutorial-node{min-height:105px}.tutorial-node svg{width:32px;height:32px}.tutorial-arrow{font-size:17px}.tutorial-controls .primary,.tutorial-controls .secondary{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.tutorial-node,.tutorial-arrow{animation:none!important;transition:none!important}}
